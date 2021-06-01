@@ -12,6 +12,33 @@ The following tutorials will guide us through creating some basic commands accep
   - [Accepting multiple inputs (ex. User and String)](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-multiple-inputs-ex-user-and-string)
   - [Adding choices to an option](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#adding-choices-to-an-option)
 
+## Installing JDA-Chewtils with SlashCommands
+
+Because Slash commands are currently a draft, you need to use my repo and its dependency.
+
+For Maven:
+
+Add this repo:
+```xml
+        <repository>
+            <id>chew-m2</id>
+            <url>https://m2.chew.pro/snapshots/</url>
+        </repository>
+```
+
+Then change your current JDA-Utilities dependency to my dependency:
+```xml
+        <dependency>
+            <groupId>pw.chew</groupId>
+            <artifactId>jda-chewtils</artifactId>
+            <version>1.20-SNAPSHOT</version>
+            <scope>compile</scope>
+            <type>pom</type>
+        </dependency>
+```
+
+You are now ready!
+
 ## Creating a simple Ping SlashCommand
 
 You can create a SlashCommand class like you would a normal Command. Let's make a simple Ping Command.
