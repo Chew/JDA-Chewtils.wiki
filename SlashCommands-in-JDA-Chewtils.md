@@ -6,6 +6,7 @@ The following tutorials will guide us through creating some basic commands accep
 
 # Table of contents:
 
+- [Installing Dependencies](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#installing-jda-chewtils-with-slashcommands)
 - [Creating a simple Ping SlashCommand](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#creating-a-simple-ping-slashcommand)
 - [Accepting an Input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-an-input)
   - [Accepting a required, string input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-a-required-string-input)
@@ -36,6 +37,35 @@ Then change your current JDA-Utilities dependency to my dependency:
             <type>pom</type>
         </dependency>
 ```
+
+Additionally, until https://github.com/DV8FromTheWorld/JDA/pull/1501 gets merged, you'll have to use Jitpack to get JDA support:
+
+Add Jitpack if you don't already have it:
+```xml
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+```
+
+Then change your JDA dependency to this:
+```xml
+        <!-- The JDA API -->
+        <dependency>
+            <groupId>com.github.dv8fromtheworld</groupId>
+            <artifactId>jda</artifactId>
+            <version>feature~slash-commands-v3.7.1-g5951675-657</version>
+            <scope>compile</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>club.minnced</groupId>
+                    <artifactId>opus-java</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+```
+
+Note: You need the exclusion for the time being.
 
 You are now ready!
 
@@ -283,3 +313,24 @@ In our code, we can get their input as we would normally:
 String roleId = event.getOption("role").getAsString();
 ```
 
+## Utilizing permissions
+
+SlashCommands come with permissions built-in. However, keep in mind that all commands show to all users, although the ones they can't run will be greyed out and they will NOT be able to run the command.
+
+Also note that only Users and Roles are checked, not permissions. Utilize the Command class's `this.userPermissions` for more specific targeting.
+
+If you want to disable the command for everyone by default, you'll need to set `this.defaultEnabled` to false.
+
+Here's a sample shutdown command.
+```
+    public ShutdownCommand() {
+        this.name = "shutdown";
+        this.ownerCommand = true;
+        this.help = "Shut down the bot (owner only)";
+        this.defaultEnabled = false;
+    }
+```
+
+Note: this.ownerCommand _should be_ compatible and it will add owners to the command.
+
+You can then use this.enabledRoles and this.enabledUsers to specify what users to add by their ID.
