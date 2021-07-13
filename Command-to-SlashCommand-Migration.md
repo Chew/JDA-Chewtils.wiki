@@ -88,11 +88,10 @@ To add this, we would put it in the constructor:
         this.botPermissions = new Permission[]{Permission.MESSAGE_EMBED_LINKS};
         this.guildOnly = false;
 
-        OptionData data = new OptionData(OptionType.STRING, "input", "the input to ask the eight ball")
-            .setRequired(true);
-        List<OptionData> dataList = new ArrayList<>();
-        dataList.add(data);
-        this.options = data;
+        this.options = Collections.singletonList(
+            new OptionData(OptionType.STRING, "input", "the input to ask the eight ball")
+                .setRequired(true)
+        );
     }
 ...
 ```
@@ -119,11 +118,10 @@ public class EightBallCommand extends SlashCommand {
         this.botPermissions = new Permission[]{Permission.MESSAGE_EMBED_LINKS};
         this.guildOnly = false;
 
-        OptionData data = new OptionData(OptionType.STRING, "input", "the input to ask the eight ball")
-            .setRequired(true);
-        List<OptionData> dataList = new ArrayList<>();
-        dataList.add(data);
-        this.options = data;
+        this.options = Collections.singletonList(
+            new OptionData(OptionType.STRING, "input", "the input to ask the eight ball")
+                .setRequired(true)
+        );
     }
 
     @Override
@@ -180,5 +178,3 @@ Because the raw event from JDA is no longer wrapped, you lose all of the methods
 | isOwner() | You will need to implement this manually with getClient() |
 
 All of the other methods call event.method() anyway, which should work because of how the event works, except for getMessage().
-
-If you for whatever reason need to get the message, you need to do: `event.getChannel().retrieveMessageById(event.getChannel().getRecentMessageId()).complete();`
