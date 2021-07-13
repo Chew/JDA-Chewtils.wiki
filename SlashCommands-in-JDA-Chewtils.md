@@ -6,7 +6,6 @@ The following tutorials will guide us through creating some basic commands accep
 
 # Table of contents:
 
-- [Installing Dependencies](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#installing-jda-chewtils-with-slashcommands)
 - [Creating a simple Ping SlashCommand](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#creating-a-simple-ping-slashcommand)
 - [Accepting an Input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-an-input)
   - [Accepting a required, string input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-a-required-string-input)
@@ -28,9 +27,7 @@ public class PingCommand extends SlashCommand {
     protected void execute(SlashCommandEvent event) {
     }
 }
-```
-
-By default, this will make it a global slash command.
+``
 
 To add it, we will need to add it to our client:
 
@@ -40,7 +37,16 @@ CommandClientBuilder client = new CommandClientBuilder();
 client.addSlashCommand(new PingCommand());
 ```
 
-Once we run the bot, it will appear in any server the bot is in when you type `/ping`. However, we never gave it a response! It will end up saying the interaction failed because we never replied to the event.
+By default, slash commands are global. We don't want to do this because it can take an hour for commands to update!
+
+To make it only work in one server, whose cache is instant, do this:
+```java
+client.forceGuildId("your testing server");
+```
+
+This will make the commands only upsert in that server.
+
+Once we run the bot, it will appear in that server the bot when you type `/ping`. However, we never gave it a response! It will end up saying the interaction failed because we never replied to the event.
 
 Inside our execute method, we can add a simple response:
 
@@ -69,8 +75,6 @@ Now, when a user runs `/ping`, only they will see the response.
 Sometimes we need to parse the user input and get a response based on it.
 
 For this, we need to use OptionData (this is the OptionData from `net.dv8tion.jda.api.interactions.commands.build.OptionData`).
-
-There currently aren't any OptionData docs, so here's mine for now:
 
 ### Accepting a required, string input
 
