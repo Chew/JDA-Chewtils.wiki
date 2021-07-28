@@ -27,7 +27,7 @@ public class PingCommand extends SlashCommand {
     protected void execute(SlashCommandEvent event) {
     }
 }
-``
+```
 
 To add it, we will need to add it to our client:
 
