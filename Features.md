@@ -1,49 +1,44 @@
-A list of features exclusive to the fork:
+JDA-Chewtils adds a lot of changes that the original JDA-Utilities doesn't offer.  
+Many of these features are from open Pull requests towards the original project that haven't been merged yet and probably never will in the near future.
 
-## Menu.Builder().getItems() method 
+### `Menu.Builder().getItems()` method
+Method to return a list of items in a `Menu.Builder()` instance.  
+This is useful for figuring out if the list is empty or not.
 
-Returns a list of items in a menu builder. Useful for figuring out if the list is empty or not.
+### Customizable "missing permission" Message for Commands
+The "missing permission" message can, for the most part, be customized to fit the style of your bot better.
 
-## Missing perm message customizability in Command
+### Corrected wording in the default error messages
+Multiple phrases have been corrected to get rid of pointless capitalization or misworded stuff.
 
-The "missing perm" message can be customized, mostly. 
-
-## Proper wording in the default error message
-
-A lot of phrases are unnecessarily capitalized or misworded. Here are the changes:
+Changes:  
 ```
-Voice Channel -> voice channel
-Guild -> server
-Channel -> channel
+Voice Channel   -> voice channel
+Guild           -> server
+Channel         -> channel
 Direct messages -> direct messages
 ```
 
-## Fixes [JDA-Applications/JDA-Utilities#114](https://github.com/JDA-Applications/JDA-Utilities/issues/114)
+### Fixes wrong boolean logic being used [[JDA-Applications/JDA-Utilities#114](https://github.com/JDA-Applications/JDA-Utilities/issues/114)]
+This is a rather tiny change but still an important fix.
 
-Quite a tiny change, but a fix nonetheless.
+### Adds `EmbedPaginator` to Menu module [[JDA-Applications/JDA-Utilities#104](https://github.com/JDA-Applications/JDA-Utilities/pull/104)]
+The EmbedPaginator allows you to provide your own custom MessageEmbeds for pagination.
 
-## Implements [JDA-Applications/JDA-Utilities#104](https://github.com/JDA-Applications/JDA-Utilities/pull/104)
+### Checking user permissions before Bot permissions in commands
+In JDA-Utilities would the permissions for the bot be checked first before the User permissions when bot `this.userPermissions` and `this.botPermissions` where defined.  
+The logic was reversed so that user permissions will be checked before the bot even attempts to execute the command.
 
-Adds EmbedPaginator to Menu. Check the PR for more details.
+### Multi-Prefix Support
+Adds `setPrefixes(String[])` to `CommandClientBuilder` to add more than 2 prefixes if needed. You should really never be needing more than 2, but in some cases, you might.
 
-## Check User perms before Bot perms in Command
+This also adds a `getPrefix()` method to `Command`. This returns whatever prefix was used to execute the command.
 
-When you specify this.userPermissions and this.botPermissions in a Command, originally the bot perm would be checked first before the user permission.
-Personally, it should let the user know that first, they need the perm before even attempting the command, so this logic was moved first.
+### Adds `setPrefixFunction` method to CommandClientBuilder
+The `CommandClientBuilder` now has a `setPrefixFunction(Funktion<MessageReceivedEvent>)` to allow you to provide a function (aka a lambda) as a valid prefix.  
+This allows you to have a much easier setup for a per-server, per-channel, per-user prefix or anything that depends on a specific value.
 
-## Multi-Prefix Support
-
-Adds method `setPrefixes` to `CommandClientBuilder` which accepts a `String[]` of prefixes, in case you need more than 2. You should really never be needing more than 2, but in some cases, you might.
-
-This also adds `getPrefix()` method to `Command`. This returns whatever prefix was used to execute the command.
-
-## PrefixFunction Method in CommandClientBuilder
-
-Adds `setPrefixFunction` to `CommandClientBuilder` which accepts a Function (aka lambda) as a valid prefix.
-
-This is notably useful for per-server or per-channel prefixes, anything that depends on a specific variable.
-
-For example, to implement a per-server prefix, you could do something like:
+**Example for a per-server prefix:** [[Source](https://github.com/Chewbotcca/Discord/blob/7a9a47a6991d0778dcd83a7970723f88f8320c49/src/main/java/pw/chew/chewbotcca/Main.java#L76-L82)]  
 ```java
 client.setPrefixFunction(event -> {
     if (event.isFromGuild()) {
@@ -53,23 +48,18 @@ client.setPrefixFunction(event -> {
     return null;
 });
 ```
-(from [Chewbotcca](https://github.com/Chewbotcca/Discord/blob/7a9a47a6991d0778dcd83a7970723f88f8320c49/src/main/java/pw/chew/chewbotcca/Main.java#L76-L82))
 
-`event` is the MessageReceivedEvent, so you may use any functions from there as needed.
+### Ignore Cooldown when owner executes the command
+The Command cooldown is now ignored when the Bot owner is executing a command.
 
-## Ignore Cooldown if Owner
+If you, for whatever reason, still want to be subject to the cooldown, even as an owner, will you need to make your own cooldown logic or use an alt-account for testing.
 
-Owners should bypass cool down. No reason they should be subjected to their own torture!
+### Adds `setCommandPreProcessFunction` method to CommandClientBuilder
+The `setCommandPreProcessFunction(Function<MessageReceivedEvent>)` in the `CommandClientBuilder` allows you to provide a Function (aka a lambda) to cancel command execution, if certain conditions don't match.
 
-If you for whatever reason want you, the owner, to respect your own cooldowns, just do it manually or something. If you're just testing, use an alt, or unset your owner status.
+This can be useful for things such as a swear filter, where you don't want to execute the command if certain words are being used.
 
-## setCommandPreProcessFunction Method in CommandClientBuilder
-
-Adds `setCommandPreProcessFunction` to `CommandClientBuilder` which accepts a Function (aka lambda) to cancel command execution if needed.
-
-This is useful for something like swear filters, where if you don't want the command to execute, you can put your swear handler code in the function, and prevent any commands from executing.
-
-For example, to implement a per-server prefix, you could do something like:
+**Example for a swear filter:** [[Source](https://github.com/GeyserMC/GeyserDiscordBot/blob/74cce89c1a8ad26926aa8eb855daa9f2bace37bc/src/main/java/org/geysermc/discordbot/GeyserBot.java#L169)]
 ```java
 client.setCommandPreProcessFunction(event -> {
     if (SwearHandler.filteredMessages.contains(event.getMessage().getIdLong())) {
@@ -78,6 +68,9 @@ client.setCommandPreProcessFunction(event -> {
     return true;
 });
 ```
-(from [GeyserDiscordBot](https://github.com/GeyserMC/GeyserDiscordBot))
 
-`event` is the MessageReceivedEvent, so you may use any functions from there as needed.
+### Don't set Activity if null [[JDA-Applications/JDA-Utilities#110](https://github.com/JDA-Applications/JDA-Utilities/pull/110)]
+JDA-Utilities always sets the Activity including when `null` is provided in which case the Activity will be disabled.  
+This is annoying and not needed if you set your own Activity, as it can cause an override and pointless extra Rest calls.
+
+JDA-Chewtils adds this PR to not set the Activity at all, when `null` was provided (Default value).
