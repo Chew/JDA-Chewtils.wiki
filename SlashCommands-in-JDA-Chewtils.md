@@ -1,284 +1,255 @@
-With the recent support for SlashCommands added in JDA-Chewtils 1.20, they're all the new rave. Ever wanted to write your own? Here's how.
+JDA-Chewtils 1.20 added support for Discord's inbuilt Slashcommands, adding an easy to use framework for the otherwise complicated command-system.
 
-Note: This guide is intended for deeper breakdowns of SlashCommands. If you're wanting to do a simple migration from Commands to SlashCommands, use [this page](https://github.com/Chew/JDA-Chewtils/wiki/Command-to-SlashCommand-Migration).
+Please note that this Guide is a deeper breakdown of Slashcommands. For a simple migration Guide from JDA-Utilities Command-System to this one, check out the [[Migration page|Command to SlashCommand Migration]].
 
-The following tutorials will guide us through creating some basic commands accepting different types of things.
+## Table of contents
 
-# Table of contents:
+- [Getting Started](#getting-started)
+  - [Constructor](#constructor)
+  - [Handling the Command](#handling-the-command)
+  - [Registering the Command](#registering-the-command)
+- [Advanced](#advanced)
+  - [Custom options](#custom-options)
+  - [Subcommands](#subcommands)
 
-- [Creating a simple Ping SlashCommand](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#creating-a-simple-ping-slashcommand)
-- [Accepting an Input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-an-input)
-  - [Accepting a required, string input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-a-required-string-input)
-  - [Accepting multiple inputs (ex. User and String)](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-multiple-inputs-ex-user-and-string)
-  - [Adding choices to an option](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#adding-choices-to-an-option)
 
-## Creating a simple Ping SlashCommand
+## Getting Started
+To get started should you create a new class for your command. In our example will we create a `/ping` command and create a `PingCommand` class for it.
 
-You can create a SlashCommand class like you would a normal Command. Let's make a simple Ping Command.
-
+Once created will you need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void to the class.  
+If you've done everything correctly should your class look something like this now:  
 ```java
 public class PingCommand extends SlashCommand {
-    public PingCommand() {
-        this.name = "ping";
-        this.help = "Ping the bot to see if it is alive.";
-    }
-
+    
     @Override
-    protected void execute(SlashCommandEvent event) {
+    public void execute(SlashCommandEvent event) {
+        
     }
 }
 ```
 
-To add it, we will need to add it to our client:
+### Constructor
+You now have the class setup, but the issue would be, that no command name, description or other information is set.  
+For that will you need to setup a constructor and set the different values using `this.x` where `x` is the option you want to override.
 
+**Example of setting a name and Description:**  
 ```java
-// Initialize the client
-CommandClientBuilder client = new CommandClientBuilder();
-client.addSlashCommand(new PingCommand());
+public class PingCommand extends SlashCommand {
+    
+    public PingCommand() {
+        this.name = "ping"; // This has to be lowercase
+        this.help = "Performs a ping to see the bot's delay";
+    }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        
+    }
+}
 ```
 
-By default, slash commands are global. We don't want to do this because it can take an hour for commands to update!
+The above would already be enough to count as a valid command, but there are many more options available, which are listed below.
 
-To make it only work in one server, whose cache is instant, do this:
+| Option            | Type                  | Description                                                                                                                                                     | Default               |
+| ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `children`        |  `SlashCommand[]`     | Array of SlashCommand instances that count as children/subcommands of the main one. Sub-commands may not have own `children` set.                               | `new SlashCommand[0]` |
+| `client`          | `CommandClient`       | The CommandClient to retrieve if needed.                                                                                                                        | `not set`             |
+| `defaultEnabled`  | `boolean`             | Whether the command is enabled for everyone by default. If not enabled will you need permissions to execute the command.                                        | `true`                |
+| `disabledRoles`   | `String[]`            | Array of role IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
+| `disabledUsers`   | `String[]`            | Array of user IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
+| `enabledRoles`    | `String[]`            | Array of role IDs that are allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                         | `new String[]{}`      |
+| `enabledUsers`    | `String[]`            | Array of user IDs that are allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                         | `new String[]{}`      |
+| `guildId`         | `String`              | ID of the guild the command should be restricted to when `guildOnly` is true.                                                                                   | `null`                |
+| `options`         | `List<OptionData>`    | List of OptionData to use for the commands. For a normal command would this be `/command <optiondata>` and for subcommands `/command <subcommand> <optiondata>` | `new ArrayList<>()`   |
+| `subcommandGroup` | `SubcommandGroupData` | Subcommand/child group the command is associated with. This only works in a child/subcommand.                                                                   | `null`                |
+
+Keep in mind that the above list only contains the protected fields of the `SlashCommand` class. The class itself extends `Commands`, meaning you can also set and use values from the `Command` class. There is no guarantee that all options will be supported tho.
+
+### Handling the command
+Slashcommands are a bit special in that they need to be "acknowledged" by the bot within 3 seconds after receiving it. Otherwise the command will be treated as "failed" by Discord and result in an error message for the Client.
+
+To acknowledge a Slashcommand are there various options from JDA that can be used to do this.  
+If you f.e. just want to give a simple response to a command can you use `reply(String)` for this.
+
+**Example:**  
 ```java
-client.forceGuildId("your testing server");
+public class PingCommand extends SlashCommand {
+    
+    public PingCommand() {
+        this.name = "ping"; // This has to be lowercase
+        this.help = "Performs a ping to see the bot's delay";
+    }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        event.reply("Pong!").queue();
+    }
+}
 ```
 
-This will make the commands only upsert in that server.
+If you for whatever reason need to delay your response, but don't want the command to fail can you use one of the `deferX` methods to "pretend" sending a response.
 
-Once we run the bot, it will appear in that server the bot when you type `/ping`. However, we never gave it a response! It will end up saying the interaction failed because we never replied to the event.
-
-Inside our execute method, we can add a simple response:
-
+**Example:**  
 ```java
-   @Override
-   protected void execute(SlashCommandEvent event) {
-       event.reply("Pong!").queue();
-   }
+public class PingCommand extends SlashCommand {
+    
+    public PingCommand() {
+        this.name = "ping"; // This has to be lowercase
+        this.help = "Performs a ping to see the bot's delay";
+    }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        event.deferReply().queue(); // Sends a "<bot> is thinking..." response and allows you a delayed response.
+        
+        event.editOriginal("Pong").queueAfter(5, TimeUnit.SECONDS);
+    }
+}
 ```
 
-Now when we run our ping command, it will reply with "Pong!" however, it will be displayed to everyone.
+### Registering the Command
+Now that your command is properly set up should you tell JDA-Chewtils to load and register it in Discord.  
+To do this will you need to create an instance of the `CommandClientBuilder` first and then add the Command using `addSlashCommand` or `addSlashCommands`.
 
-We can instead make it ephemeral so it only shows its response to the user:
-
+**Example:**  
 ```java
-   @Override
-   protected void execute(SlashCommandEvent event) {
-       event.reply("Pong!").setEphemeral(true).queue();
-   }
+CommandClientBuilder commandClient = new CommandClientBuilder();
+
+// Load the Slash commands
+commandClient.addSlashCommand(new PingCommand());
 ```
 
-Now, when a user runs `/ping`, only they will see the response.
+By default are Slash commands global, which can take up to an hour for them to be loaded and/or updated.  
+If you only use the bot and its command in a single server should you consider using the `forceGuildId` method to set the command as Guild-specific. Guild-specific commands are loaded and updated nearly instantly.
 
-## Accepting an Input
+## Advanced
+Here are some more advanced explanations regarding Slashcommands.
 
-Sometimes we need to parse the user input and get a response based on it.
+### Custom Options
+You may want to allow users to put their own values in a command to execute, like f.e. the text in a say command.  
+For that does JDA-Chewtils offer the `options` field that can be changed through the [Constructor](#constructor).
 
-For this, we need to use OptionData (this is the OptionData from `net.dv8tion.jda.api.interactions.commands.build.OptionData`).
+`options` is a List of `OptionData` instances, so you have to provide an ArrayList of those.
 
-### Accepting a required, string input
-
-Let's make a simple command to repeat what the user gave us back to them.
-
-For this, we need to instantiate a new OptionData object and use its builder to create our data.
-
-```java
-OptionData data = new OptionData(OptionType.STRING, "input", "The input for the bot to repeat.").setRequired(true);
-```
-
-Let's break this down a bit.
-
-The [OptionData constructor](https://github.com/DV8FromTheWorld/JDA/blob/feature/slash-commands/src/main/java/net/dv8tion/jda/api/interactions/commands/build/OptionData.java#L40) takes 3 arguments: an [OptionType](https://github.com/DV8FromTheWorld/JDA/blob/feature/slash-commands/src/main/java/net/dv8tion/jda/api/interactions/commands/OptionType.java), the name (shown in Discord, must be lowercase), and a description.
-
-We're basically saying accept a string input named "input" and describe it as "The input for the bot to repeat," to the user.
-
-Additionally, the `setRequried(true)` forces them to input it.
-
-We can tell JDA-Chewtils to use this OptionData by setting `this.options` in our command constructor.
-
-```java
-List<OptionData> data = new ArrayList<>();
-data.add(new OptionData(OptionType.STRING, "input", "The input for the bot to repeat.").setRequired(true));
-this.options = data;`
-```
-
-Finally, we actually need to get the input. In our execute method, we can get the option by doing `event.getOption(option_name)`, in this case, `event.getOption("input");` However, this only gets the option itself. Because it is a string, we also need to do `getAsString();`
-
-We could do something like this:
-
-```java
-String input = event.getOption("input").getAsString();
-```
-
-_Your IDE may yell at you about `event.getOption()` potentially being null. This is safe to ignore because you required the input, but you should take this into consideration when you don't make an argument required._
-
-Our final command may look like this:
-
+**Example:**
 ```java
 public class SayCommand extends SlashCommand {
+    
     public SayCommand() {
         this.name = "say";
-        this.help = "Make the bot say what you say!";
-
-        List<OptionData> data = new ArrayList<>();
-        data.add(new OptionData(OptionType.STRING, "input", "The input for the bot to repeat.").setRequired(true));
-        this.options = data;
+        this.help = "Makes the bot say something";
+        
+        List<OptionData> options = new ArrayList<>();
+        options.add(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
+        
+        this.options = options;
     }
-
+    
     @Override
-    protected void execute(SlashCommandEvent event) {
-        String input = event.getOption("input").getAsString();
-        event.reply(input).queue();
+    public void execute(SlashCommandEvent event) {
+        
     }
 }
 ```
 
-### Accepting multiple inputs (ex. User and String)
-
-You may end up needing multiple inputs. For this, let's make a simple kick command.
-
-We will need two options:
-- A user to kick (required)
-- A reason for the kick (optional)
-
-The response can be ephemeral, as it will show up in our imaginary audit log.
-
-First, let's define our OptionData as normal:
-
+The above example would work fine, but making a new ArrayList for a single entry is a bit of overkill here.  
+Fortunately does Java offer a `Collections.singeltonList(T)` method which allows to have a list with a single entry, making the above code look like this now:  
 ```java
-OptionData userOption = new OptionData(OptionType.USER, "user", "The user to kick").setRequired(true);
-```
-
-This simply adds a required option of type "User" (meaning, only users will be accepted), with a name of "user" and a description of "The user to kick."
-
-However, we need to add a second argument for a reason.
-
-```java
-OptionData userOption = new OptionData(OptionType.STRING, "reason", "The reason for the kick");
-```
-
-Because it's optional, and required is set to false by default, we don't need to append `.setRequired();`
-
-Here's what our constructor would look like:
-
-```java
-public KickCommand() {
-    this.name = "kick";
-    this.help = "Kick a user. Goodbye!";
-
-    // Make sure the bot and user can kick
-    this.botPermissions = new Permission[]{Permission.KICK_MEMBERS};
-    this.userPermissions = new Permission[]{Permission.KICK_MEMBERS};
-
-    // Only work inside of a server
-    this.guildOnly = true;
-
-    List<OptionData> data = new ArrayList<>();
-    data.add(new OptionData(OptionType.USER, "user", "The user to kick").setRequired(true));
-    data.add(new OptionData(OptionType.STRING, "reason", "The reason for the kick"));
-    this.options = data;
-}
-```
-
-Now, we need to handle the fact that the reason isn't required. This means we need to have a backup ready, just in case.
-
-The following code checks to see if the option is null and, if so, lets us put a default reason:
-
-```java
-String reason = event.getOption("reason") == null ? "*No reason provided*" : event.getOption("reason").getAsString();
-```
-
-*(In English: Is the reason null? If so, put no reason provided. Otherwise, get the response as a string)*
-
-To get the user, we specifically need the member. The member has the Guild info baked in and ensures they are both on the Guild, and kickable.
-
-Since we specified `guildOnly` and permissions above, the command will never execute when it can't kick. We can also reasonably trust that getAsMember() won't be null.
-
-To get the member, we can do this:
-
-```java
-Member member = event.getOption("user").getAsMember();
-```
-
-Then we can kick as normal.
-
-Our final command class may look like this:
-
-```java
-public class KickCommand extends SlashCommand {
-    public KickCommand() {
-        this.name = "kick";
-        this.help = "Kick a user. Goodbye!";
-
-        // Make sure the bot and user can kick
-        this.botPermissions = new Permission[]{Permission.KICK_MEMBERS};
-        this.userPermissions = new Permission[]{Permission.KICK_MEMBERS};
-
-        // Only work inside of a server
-        this.guildOnly = true;
-
-        List<OptionData> data = new ArrayList<>();
-        data.add(new OptionData(OptionType.USER, "user", "The user to kick").setRequired(true));
-        data.add(new OptionData(OptionType.STRING, "reason", "The reason for the kick"));
-        this.options = data;
+public class SayCommand extends SlashCommand {
+    
+    public SayCommand() {
+        this.name = "say";
+        this.help = "Makes the bot say something";
+        
+        this.options = Collections.singeltonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
     }
-
+    
     @Override
-    protected void execute(SlashCommandEvent event) {
-        Member member = event.getOption("user").getAsMember();
-        String reason = event.getOption("reason") == null ? "*No reason provided*" : event.getOption("reason").getAsString();
-
-        member.kick(reason).queue(u -> event.reply("Kicked").queue());
+    public void execute(SlashCommandEvent event) {
+        
     }
 }
 ```
 
-### Adding choices to an option
+Now comes the question: How do we use the provided value?  
+This is simple. JDA offers a `getOption(String)` method to get a `OptionMapping` instance with the provided key name.
 
-Sometimes you need to specify choices for the user to do. Let's make a simple command to assign self-assignable roles to people.
+The returned `OptionMapping` instance can then, after doing some null checks, be converted into whatever value was previously set to be allowed.
 
-Say we have 3 rolls users can assign themselves:
-- "Gamer" with an ID of 543985345346548785
-- "Rory Fan" with an ID of 436597835496549665
-- "Meme Connoisseur" with an ID of 345698548965464598
-
-The IDs are important here, as they are what we will be looking for to assign the role. Let's make a simple input with these choices using the `addChoice(String name, String description)` method:
-
+**Example:**  
 ```java
-OptionData roles = new OptionData(OptionType.STRING, "role", "The role to assign yourself").setRequired(true)
-    .addChoice("Ganer", "543985345346548785")
-    .addChoice("Rory Fan", "436597835496549665")
-    .addChoice("Meme Connoisseur", "345698548965464598");
-```
-
-The addChoice method has 2 inputs. The first is what gets shown to the users, and the 2nd is for us to use in our code.
-
-**This isn't intended for private data. We can sneak in with an ID because it's public info. The invoker (always) or other users (if not ephemeral) can see the 2nd input by clicking the slash command. They'll see `User ran /command role:ID HERE` for example.**
-
-In our code, we can get their input as we would normally:
-
-```java
-String roleId = event.getOption("role").getAsString();
-```
-
-## Utilizing permissions
-
-SlashCommands come with permissions built-in. However, keep in mind that all commands show to all users, although the ones they can't run will be greyed out and they will NOT be able to run the command.
-
-Also note that only Users and Roles are checked, not permissions. Utilize the Command class's `this.userPermissions` for more specific targeting.
-
-If you want to disable the command for everyone by default, you'll need to set `this.defaultEnabled` to false.
-
-Here's a sample shutdown command.
-```
-    public ShutdownCommand() {
-        this.name = "shutdown";
-        this.ownerCommand = true;
-        this.help = "Shut down the bot (owner only)";
-        this.defaultEnabled = false;
+public class SayCommand extends SlashCommand {
+    
+    public SayCommand() {
+        this.name = "say";
+        this.help = "Makes the bot say something";
+        
+        this.options = Collections.singeltonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
     }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        OptionMapping option = event.getOption("text"); // string must match the name we set above for the option.
+        
+        // getOption is nullable!
+        if (option == null) {
+            // Send a response only the command executor can see.
+            event.reply("Could not execute say command. Text option was null!").setEphemeral(true).queue();
+            return;
+        }
+        
+        event.reply(option.getAsString()).queue();
+    }
+}
 ```
 
-Note: this.ownerCommand _should be_ compatible and it will add owners to the command.
+With the above setup would the bot now respond with whatever text you provided.  
+For example, would `/say I am a bot` result in the bot saying `I am a bot`
 
-You can then use this.enabledRoles and this.enabledUsers to specify what users to add by their ID.
+### Subcommands
+Sometimes you may want to have a subcommand. For example a `add` subcommand for your `/tag` command to add new tags.  
+For such a case can you use the `children` option of `SlashCommand`. This option allows you to set an array of classes, which extend the `SlashCommand` class, to be added and treated as subcommands.
+
+#### Notes
+- Once a child was added will the `execute` void of the main command no longer be executable.
+- Classes that are the child of a command cannot use the `children` option.
+
+The below example creates a `/tag` command with an `add` subcommand:  
+```java
+public class TagCommand extends SlashCommand {
+    
+    public TagCommand() {
+        this.name = "tag";
+        this.help = "Let's you set new tags";
+        
+        this.children = new SlashCommand[]{new Add()};
+    }
+    
+    // This void won't be executed anymore.
+    @Override
+    public void execute(SlashCommandEvent event) {
+    }
+    
+    // It's recommended to keep subcommands as nested classes.
+    private static class Add extends SlashCommand {
+        
+        public TagCommand() {
+            this.name = "add"; // Will be used as the sub command.
+            this.help = "Adds a new tag";
+            
+            // Creating options name and text for /tag add <name> <text>
+            List<OptionData> options = new ArrayList<>();
+            options.add(new OptionData(DataType.STRING, "name", "The name of the new tag").setRequired(true));
+            options.add(new OptionData(DataType.STRING, "text", "The text of the new tag").setRequired(true));
+            
+            this.options = options;
+        }
+        
+        @Override
+        public void execute(SlashCommandEvent event) {
+            // Handle the command as described before.
+        } 
+}
+```
+
+This simple setup would now result in `/tag add <name> <text>` being created.
