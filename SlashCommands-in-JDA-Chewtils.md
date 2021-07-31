@@ -1,6 +1,6 @@
-JDA-Chewtils 1.20 added support for Discord's inbuilt Slashcommands, adding an easy to use framework for the otherwise complicated command-system.
+JDA-Chewtils 1.20 added support for Discord's inbuilt Slash commands, adding an easy-to-use framework for the otherwise complicated command system.
 
-Please note that this Guide is a deeper breakdown of Slashcommands. For a simple migration Guide from JDA-Utilities Command-System to this one, check out the [[Migration page|Command to SlashCommand Migration]].
+Please note that this Guide is a deeper breakdown of Slash commands. For a simple migration Guide from JDA-Utilities Command-System to this one, check out the [[Migration page|Command to SlashCommand Migration]].
 
 ## Table of contents
 
@@ -14,10 +14,10 @@ Please note that this Guide is a deeper breakdown of Slashcommands. For a simple
 
 
 ## Getting Started
-To get started should you create a new class for your command. In our example will we create a `/ping` command and create a `PingCommand` class for it.
+To get started, should you create a new class for your command. In our example, we will create a `/ping` command and create a `PingCommand` class for it.
 
-Once created will you need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void to the class.  
-If you've done everything correctly should your class look something like this now:  
+Once created, you will need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void.  
+If you've done everything correctly, should your class look something like this now:  
 ```java
 public class PingCommand extends SlashCommand {
     
@@ -29,8 +29,8 @@ public class PingCommand extends SlashCommand {
 ```
 
 ### Constructor
-You now have the class setup, but the issue would be, that no command name, description or other information is set.  
-For that will you need to setup a constructor and set the different values using `this.x` where `x` is the option you want to override.
+You now have the class set up, but the issue would be that no command name, description, or other information is set.  
+You will need to set up a constructor and set the different values using `this.x` where `x` is the option you want to override.
 
 **Example of setting a name and Description:**  
 ```java
@@ -48,13 +48,13 @@ public class PingCommand extends SlashCommand {
 }
 ```
 
-The above would already be enough to count as a valid command, but there are many more options available, which are listed below.
+The above would already be enough to count as a valid command, but many more options are available, which are listed below.
 
 | Option            | Type                  | Description                                                                                                                                                     | Default               |
 | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `children`        |  `SlashCommand[]`     | Array of SlashCommand instances that count as children/subcommands of the main one. Sub-commands may not have own `children` set.                               | `new SlashCommand[0]` |
+| `children`        |  `SlashCommand[]`     | Array of SlashCommand instances count as children/subcommands of the main one. Sub-commands may not have their own `children` set.                               | `new SlashCommand[0]` |
 | `client`          | `CommandClient`       | The CommandClient to retrieve if needed.                                                                                                                        | `not set`             |
-| `defaultEnabled`  | `boolean`             | Whether the command is enabled for everyone by default. If not enabled will you need permissions to execute the command.                                        | `true`                |
+| `defaultEnabled`  | `boolean`             | Whether the command is enabled for everyone by default. If not enabled, you will need permissions to execute the command.                                        | `true`                |
 | `disabledRoles`   | `String[]`            | Array of role IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
 | `disabledUsers`   | `String[]`            | Array of user IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
 | `enabledRoles`    | `String[]`            | Array of role IDs that are allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                         | `new String[]{}`      |
@@ -63,13 +63,13 @@ The above would already be enough to count as a valid command, but there are man
 | `options`         | `List<OptionData>`    | List of OptionData to use for the commands. For a normal command would this be `/command <optiondata>` and for subcommands `/command <subcommand> <optiondata>` | `new ArrayList<>()`   |
 | `subcommandGroup` | `SubcommandGroupData` | Subcommand/child group the command is associated with. This only works in a child/subcommand.                                                                   | `null`                |
 
-Keep in mind that the above list only contains the protected fields of the `SlashCommand` class. The class itself extends `Commands`, meaning you can also set and use values from the `Command` class. There is no guarantee that all options will be supported tho.
+Keep in mind that the above list only contains the protected fields of the `SlashCommand` class. The class extends `Commands`, meaning you can also set and use values from the `Command` class. There is no guarantee that the class will support all options.
 
 ### Handling the command
-Slashcommands are a bit special in that they need to be "acknowledged" by the bot within 3 seconds after receiving it. Otherwise the command will be treated as "failed" by Discord and result in an error message for the Client.
+Slash commands are a bit special in that they need to be "acknowledged" by the bot within 3 seconds after receiving it. Otherwise, the command will be treated as "failed" by Discord and result in an error message for the Client.
 
-To acknowledge a Slashcommand are there various options from JDA that can be used to do this.  
-If you f.e. just want to give a simple response to a command can you use `reply(String)` for this.
+To acknowledge a Slashcommand are their various options from JDA that can be used to do this.  
+If you, for example, just want to give a simple response to a command you can use `reply(String)`.
 
 **Example:**  
 ```java
@@ -87,7 +87,7 @@ public class PingCommand extends SlashCommand {
 }
 ```
 
-If you for whatever reason need to delay your response, but don't want the command to fail can you use one of the `deferX` methods to "pretend" sending a response.
+If you for whatever reason need to delay your response but don't want the command to fail you can use one of the `deferX` methods to "pretend" sending a response.
 
 **Example:**  
 ```java
@@ -108,7 +108,7 @@ public class PingCommand extends SlashCommand {
 ```
 
 ### Registering the Command
-Now that your command is properly set up should you tell JDA-Chewtils to load and register it in Discord.  
+Now that your command is properly set up you need to tell JDA-Chewtils to load and register it in Discord.  
 To do this will you need to create an instance of the `CommandClientBuilder` first and then add the Command using `addSlashCommand` or `addSlashCommands`.
 
 **Example:**  
@@ -120,10 +120,10 @@ commandClient.addSlashCommand(new PingCommand());
 ```
 
 By default are Slash commands global, which can take up to an hour for them to be loaded and/or updated.  
-If you only use the bot and its command in a single server should you consider using the `forceGuildId` method to set the command as Guild-specific. Guild-specific commands are loaded and updated nearly instantly.
+If you only use the bot and its command in a single server or would like to test your bot, you should consider using the `forceGuildId` method to set the command as Guild-specific. Guild-specific commands are loaded and updated nearly instantly.
 
 ## Advanced
-Here are some more advanced explanations regarding Slashcommands.
+Here are some more advanced explanations regarding Slash commands.
 
 ### Custom Options
 You may want to allow users to put their own values in a command to execute, like f.e. the text in a say command.  
@@ -153,7 +153,7 @@ public class SayCommand extends SlashCommand {
 ```
 
 The above example would work fine, but making a new ArrayList for a single entry is a bit of overkill here.  
-Fortunately does Java offer a `Collections.singeltonList(T)` method which allows to have a list with a single entry, making the above code look like this now:  
+Fortunately, Java does offer a `Collections.singletonList(T)` method which allows having a list with a single entry, making the above code look like this now:  
 ```java
 public class SayCommand extends SlashCommand {
     
@@ -161,7 +161,7 @@ public class SayCommand extends SlashCommand {
         this.name = "say";
         this.help = "Makes the bot say something";
         
-        this.options = Collections.singeltonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
+        this.options = Collections.singletonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true));
     }
     
     @Override
@@ -172,7 +172,7 @@ public class SayCommand extends SlashCommand {
 ```
 
 Now comes the question: How do we use the provided value?  
-This is simple. JDA offers a `getOption(String)` method to get a `OptionMapping` instance with the provided key name.
+This is simple. JDA offers a `getOption(String)` method to get an `OptionMapping` instance with the provided key name.
 
 The returned `OptionMapping` instance can then, after doing some null checks, be converted into whatever value was previously set to be allowed.
 
@@ -208,11 +208,12 @@ For example, would `/say I am a bot` result in the bot saying `I am a bot`
 
 ### Subcommands
 Sometimes you may want to have a subcommand. For example a `add` subcommand for your `/tag` command to add new tags.  
-For such a case can you use the `children` option of `SlashCommand`. This option allows you to set an array of classes, which extend the `SlashCommand` class, to be added and treated as subcommands.
+For such a case you can use the `children` option of `SlashCommand`. This option allows you to set an array of classes, which extend the `SlashCommand` class, to be added and treated as subcommands.
 
 #### Notes
-- Once a child was added will the `execute` void of the main command no longer be executable.
+- Once a child is added, the `execute` void of the main command will no longer be executable.
 - Classes that are the child of a command cannot use the `children` option.
+- If you have children, you cannot use `this.options`, and vice versa.
 
 The below example creates a `/tag` command with an `add` subcommand:  
 ```java
