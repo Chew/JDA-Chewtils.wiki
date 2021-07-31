@@ -30,7 +30,7 @@ The EmbedPaginator allows you to provide your own custom MessageEmbeds for pagin
 
 ----
 ### Checking user permissions before Bot permissions in commands
-In JDA-Utilities would the permissions for the bot be checked first before the User permissions when bot `this.userPermissions` and `this.botPermissions` where defined.  
+In JDA-Utilities would the permissions for the bot be checked first before the User permissions when both `this.userPermissions` and `this.botPermissions` were defined.  
 The logic was reversed so that user permissions will be checked before the bot even attempts to execute the command.
 
 ----
