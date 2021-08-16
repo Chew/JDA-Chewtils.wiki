@@ -1,6 +1,6 @@
 ## Welcome
 Welcome to the JDA-Chewtils wiki.  
-JDA-Chewtils is an updated fork of the original JDA-Utilities with new features and improvements. This wiki aims to cover the most important information you may wanna know.
+JDA-Chewtils is an updated fork of the original JDA-Utilities with new features and improvements. This wiki aims to cover the essential information you may want to know.
 
 ### About
 - [[Features]]
