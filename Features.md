@@ -9,6 +9,7 @@ This is useful for figuring out if the list is empty or not.
 ### Customizable "missing permission" Message for Commands
 The "missing permission" message can, for the most part, be customized to fit the style of your bot better.
 
+----
 ### Corrected wording in the default error messages
 Multiple phrases have been corrected to get rid of pointless capitalization or misworded stuff.
 
