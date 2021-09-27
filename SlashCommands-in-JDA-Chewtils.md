@@ -234,7 +234,7 @@ public class TagCommand extends SlashCommand {
     // It's recommended to keep subcommands as nested classes.
     private static class Add extends SlashCommand {
         
-        public TagCommand() {
+        public Add() {
             this.name = "add"; // Will be used as the sub command.
             this.help = "Adds a new tag";
             
