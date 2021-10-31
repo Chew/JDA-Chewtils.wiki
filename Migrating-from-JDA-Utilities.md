@@ -10,6 +10,6 @@ Migrating from JDA-Utilities is super easy, barely an inconvenience. If you're a
   </dependency>
 ```
 
-The "version" is ![Bintray](https://img.shields.io/bintray/v/chew/projects/JDA-Chewtils?label=latest) minus the "v".
+The "version" is ![github releases](https://img.shields.io/github/v/release/Chew/JDA-Chewtils) minus the "v".
 
 As of now, no methods have been removed or modified in any breaking way, simply more features have been added. See [Features](Features) for a list of changes.
