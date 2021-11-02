@@ -8,6 +8,8 @@ Please note that this Guide is a deeper breakdown of Slash commands. For a simpl
   - [Constructor](#constructor)
   - [Handling the Command](#handling-the-command)
   - [Registering the Command](#registering-the-command)
+- [Development](#development)
+  - [Forcing Upsertion to a Single Server](#forcing-upsertion-to-a-single-server)
 - [Advanced](#advanced)
   - [Custom options](#custom-options)
   - [Subcommands](#subcommands)
@@ -122,8 +124,29 @@ commandClient.addSlashCommand(new PingCommand());
 By default are Slash commands global, which can take up to an hour for them to be loaded and/or updated.  
 If you only use the bot and its command in a single server or would like to test your bot, you should consider using the `forceGuildId` method to set the command as Guild-specific. Guild-specific commands are loaded and updated nearly instantly.
 
+## Development
+
+Developing slash commands is a lot different from testing normal commands. Because they need to be upserted, it's highly suggested to utilize the `forceGuildId(String guildId)` method in the `CommandClientBuilder`.
+
+### Forcing Upsertion to a Single Server
+
+In development, you should always use the `forceGuildId(String guildId)` method in `CommandClientBuilder`. Upserting commands to a specific server will update the commands cache instantly, instead of taking up to an hour on global commands.
+
+Example:
+
+```java
+CommandClientBuilder builder = new CommandClientBuilder();
+
+// ...
+
+builder.forceGuildId("134445052805120001");
+```
+
+TIP: Also keep this on for server-specific bots in production so updates can take immediately.
+
 ## Advanced
-Here are some more advanced explanations regarding Slash commands.
+
+Here are some more advanced explanations regarding Slash Commands.
 
 ### Custom Options
 You may want to allow users to put their own values in a command to execute, like f.e. the text in a say command.  
