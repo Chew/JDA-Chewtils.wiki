@@ -16,6 +16,11 @@ Please note that this Guide is a deeper breakdown of Slash commands. For a simpl
 
 
 ## Getting Started
+
+Before getting started, if you plan to make the guild-wise slash commands be sure to add the `applications.commands` scope when inviting it
+
+![Resprentation of the where you can add the scope](https://i.imgur.com/i3n8NCF.png)
+
 To get started, should you create a new class for your command. In our example, we will create a `/ping` command and create a `PingCommand` class for it.
 
 Once created, you will need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void.  
