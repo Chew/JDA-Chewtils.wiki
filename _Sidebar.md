@@ -4,7 +4,8 @@
 
 ### Need JDA 5? See below!
 
-**[JDA 4 / 5 Compatibility](https://github.com/Chew/JDA-Chewtils/wiki/Compatibility-with-JDA-4-%26-5)**
+- **[JDA 4 / 5 Compatibility](https://github.com/Chew/JDA-Chewtils/wiki/Compatibility-with-JDA-4-%26-5)**
+- [Breaking Changes in JDA-Chewtils 2.0 + JDA 5](https://github.com/Chew/JDA-Chewtils/wiki/Breaking-Changes-in-JDA-Chewtils-2.0)
 
 ### About
 - [[Features]]
