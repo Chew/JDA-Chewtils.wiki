@@ -284,7 +284,7 @@ For such a case you can use the `children` option of `SlashCommand`. This option
 #### Notes
 - Once a child is added, the `execute` void of the main command will no longer be executable.
 - Classes that are the child of a command cannot use the `children` option.
-- If you have children, you cannot use `this.options`, and vice versa.
+- If you have children, you cannot use `this.options` in the main command, and vice versa.
 
 The below example creates a `/tag` command with an `add` subcommand:  
 ```java
