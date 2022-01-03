@@ -116,14 +116,24 @@ public class PingCommand extends SlashCommand {
 
 ### Registering the Command
 Now that your command is properly set up you need to tell JDA-Chewtils to load and register it in Discord.  
-To do this will you need to create an instance of the `CommandClientBuilder` first and then add the Command using `addSlashCommand` or `addSlashCommands`.
+To do this will you need to create an instance of the `CommandClientBuilder` first, add the Commands using `addSlashCommand` or `addSlashCommands` and finally build it and register it as an event listener in JDA to work.
 
 **Example:**  
 ```java
-CommandClientBuilder commandClient = new CommandClientBuilder();
+CommandClientBuilder builder = new CommandClientBuilder();
 
 // Load the Slash commands
-commandClient.addSlashCommand(new PingCommand());
+builder.addSlashCommand(new PingCommand());
+
+// Build the CommandClient instance
+CommandClient commandClient = builder.build();
+
+// Add it as an event listener to JDA
+JDA jda = JDABuilder.createDefault("my.secret.token")
+    .addEventListeners(
+        commandClient,
+        // Any other events you have
+    ).build();
 ```
 
 By default are Slash commands global, which can take up to an hour for them to be loaded and/or updated.  
