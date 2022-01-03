@@ -17,14 +17,16 @@ Please note that this Guide is a deeper breakdown of Slash commands. For a simpl
 
 ## Getting Started
 
-Before getting started, if you plan to make the guild-wise slash commands be sure to add the `applications.commands` scope when inviting it
+Before getting started, if you plan to make server-specific slash commands, be sure to add the `applications.commands` scope when inviting it.
 
-![Resprentation of the where you can add the scope](https://i.imgur.com/i3n8NCF.png)
+![Representation of the where you can add the scope](https://i.imgur.com/i3n8NCF.png)
 
 To get started, should you create a new class for your command. In our example, we will create a `/ping` command and create a `PingCommand` class for it.
 
-Once created, you will need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void.  
-If you've done everything correctly, should your class look something like this now:  
+Once created, you will need to `extend` the `SlashCommand` class from JDA-Chewtils and add the `execute` void.
+
+If you've done everything correctly, should your class look something like this now:
+
 ```java
 public class PingCommand extends SlashCommand {
     
@@ -36,16 +38,18 @@ public class PingCommand extends SlashCommand {
 ```
 
 ### Constructor
-You now have the class set up, but the issue would be that no command name, description, or other information is set.  
+
+You now have the class set up, but we haven't set a command name, description, or other information yet.  
 You will need to set up a constructor and set the different values using `this.x` where `x` is the option you want to override.
 
-**Example of setting a name and Description:**  
+**Example of setting a name and description:**
+
 ```java
 public class PingCommand extends SlashCommand {
     
     public PingCommand() {
         this.name = "ping"; // This has to be lowercase
-        this.help = "Performs a ping to see the bot's delay";
+        this.help = "Performs a ping to see the bot's delay"; // Describe the command here
     }
     
     @Override
@@ -60,13 +64,11 @@ The above would already be enough to count as a valid command, but many more opt
 | Option            | Type                  | Description                                                                                                                                                     | Default               |
 | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
 | `children`        |  `SlashCommand[]`     | Array of SlashCommand instances count as children/subcommands of the main one. Sub-commands may not have their own `children` set.                               | `new SlashCommand[0]` |
-| `client`          | `CommandClient`       | The CommandClient to retrieve if needed.                                                                                                                        | `not set`             |
 | `defaultEnabled`  | `boolean`             | Whether the command is enabled for everyone by default. If not enabled, you will need permissions to execute the command.                                        | `true`                |
 | `disabledRoles`   | `String[]`            | Array of role IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
 | `disabledUsers`   | `String[]`            | Array of user IDs that shouldn't be allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                | `new String[]{}`      |
 | `enabledRoles`    | `String[]`            | Array of role IDs that are allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                         | `new String[]{}`      |
 | `enabledUsers`    | `String[]`            | Array of user IDs that are allowed to use the command. May only work in a Guild and with `defaultEnabled` set to false.                                         | `new String[]{}`      |
-| `guildId`         | `String`              | ID of the guild the command should be restricted to when `guildOnly` is true.                                                                                   | `null`                |
 | `options`         | `List<OptionData>`    | List of OptionData to use for the commands. For a normal command would this be `/command <optiondata>` and for subcommands `/command <subcommand> <optiondata>` | `new ArrayList<>()`   |
 | `subcommandGroup` | `SubcommandGroupData` | Subcommand/child group the command is associated with. This only works in a child/subcommand.                                                                   | `null`                |
 
