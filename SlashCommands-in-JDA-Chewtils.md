@@ -241,6 +241,39 @@ public class SayCommand extends SlashCommand {
 }
 ```
 
+Sometimes you may want to simplify things, or have some default value used when the option couldn't be found.  
+For that does JDA-Chewtils offer the `OptionHelper` class. This class has many useful methods to get a specific option as a particular value (i.e. String) or get a default returned when it couldn't be found.
+
+Using the `OptionHelper` class would turn the above example into this:  
+```java
+public class SayCommand extends SlashCommand {
+    
+    public SayCommand() {
+        this.name = "say";
+        this.help = "Makes the bot say something";
+        
+        this.options = Collections.singeltonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
+    }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        String message = OptionHelper.optString(event, "text"); // Would return null if the option was not found.
+        
+        // message may be null.
+        if (message == null) {
+            // Send a response only the command executor can see.
+            event.reply("Could not execute say command. Text option was null!").setEphemeral(true).queue();
+            return;
+        }
+        
+        event.reply(message).queue();
+    }
+}
+```
+
+
+
+
 With the above setup would the bot now respond with whatever text you provided.  
 For example, would `/say I am a bot` result in the bot saying `I am a bot`
 
