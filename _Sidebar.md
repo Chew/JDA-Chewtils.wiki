@@ -9,7 +9,11 @@
 
 ### About
 - [[Features]]
+
+#### Interactions
+
 - [[SlashCommands in JDA-Chewtils]]
+- [[Context Menus in JDA-Chewtils]] (Upcoming)
 
 ### Migration
 - [[Migrating from JDA-Utilities]]
