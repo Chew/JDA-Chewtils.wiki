@@ -7,6 +7,8 @@ As of now, no changed need to be made to your specific JDA-Chewtils setup. Keep 
 Breaking changes as of the Interactions Rework
 </summary>
 
+If you are not using [#45](https://github.com/Chew/JDA-Chewtils/pull/45), this is of no concern to you (yet).
+
 Some breaking changes occurred! Watch out!
 
 - `CooldownScope` is now its own class. It must be imported if it was used.
