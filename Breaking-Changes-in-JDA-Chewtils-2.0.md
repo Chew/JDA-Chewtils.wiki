@@ -20,5 +20,7 @@ Find: `import net.dv8tion.jda.api.events.interaction.SlashCommandEvent;`
 <br>Replace: `import com.jagrosh.jdautilities.command.SlashCommandEvent;`
 
 - `this.getClient()` in `SlashCommand` is deprecated. Please use `event.getClient()` instead.
+- `OptionHelper` is now deprecated. Please use `event.optX()` where `event` is a `SlashCommandEvent`
+  - Simple fix for this is replacing `OptionHelper` with `event` and removing the `event, ` argument.
 
 </details>
