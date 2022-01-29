@@ -26,3 +26,5 @@ Because Chewtils 2.0 is still a SNAPSHOT, you must install it from the snapshot 
 ```
 
 If you already have a 1.x version, simply change `/releases` to `/snapshots` in the <url> and `1.x` to `2.0-SNAPSHOT`. Make sure to update JDA as well!
+
+**Keep in mind, there may be breaking changes! They are documented [on the Breaking Changes page](https://github.com/Chew/JDA-Chewtils/wiki/Breaking-Changes-in-JDA-Chewtils-2.0)**
