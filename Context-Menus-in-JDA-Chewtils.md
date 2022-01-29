@@ -1,5 +1,3 @@
-**Context Menus are actively being worked on in [#45](https://github.com/Chew/JDA-Chewtils/pull/45) which is, at this time, NOT MERGED. Information here is subject to change**
-
 **⚠️ This page is UNDER CONSTRUCTION ⚠️**
 
 ---
