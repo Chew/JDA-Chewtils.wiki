@@ -13,7 +13,7 @@
 #### Interactions
 
 - [[SlashCommands in JDA-Chewtils]]
-- [[Context Menus in JDA-Chewtils]] (Upcoming)
+- [[Context Menus in JDA-Chewtils]] (Chewtils 2.0)
 
 ### Migration
 - [[Migrating from JDA-Utilities]]
