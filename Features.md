@@ -1,3 +1,7 @@
+**:warning: This page is outdated! You are free to improve this by adding the new features Chewtils has to offer :warning:**
+
+---
+
 JDA-Chewtils adds a lot of changes that the original JDA-Utilities doesn't offer.  
 Many of these features are from open Pull requests towards the original project that haven't been merged yet and probably never will in the near future.
 
