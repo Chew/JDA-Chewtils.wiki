@@ -109,9 +109,10 @@ public class PingCommand extends SlashCommand {
     
     @Override
     public void execute(SlashCommandEvent event) {
-        event.deferReply().queue(); // Sends a "<bot> is thinking..." response and allows you a delayed response.
-        
-        event.editOriginal("Pong").queueAfter(5, TimeUnit.SECONDS);
+        // Sends a "<bot> is thinking..." response and allows you a delayed response.
+        event.deferReply().queue(
+            hook -> hook.editOriginal("Pong!").queueAfter(5, TimeUnit.SECONDS)
+        );
     }
 }
 ```
