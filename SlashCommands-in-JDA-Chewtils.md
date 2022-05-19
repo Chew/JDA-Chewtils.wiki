@@ -273,7 +273,7 @@ public class SayCommand extends SlashCommand {
 }
 ```
 
-#### JDA 5.x
+#### Using JDA 5.x
 JDA v5 provides its own set of methods to get the value of an option as a particular type, or a default value if the option couldn't be found.
 
 ```java
