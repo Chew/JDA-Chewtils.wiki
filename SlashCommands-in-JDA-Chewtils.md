@@ -61,11 +61,11 @@ public class PingCommand extends SlashCommand {
 
 The above would already be enough to count as a valid command, but many more options are available, which are listed below.
 
-| Option            | Type                  | Description                                                                                                                                                     | Default               |
-| ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `children`        |  `SlashCommand[]`     | Array of SlashCommand instances count as children/subcommands of the main one. Sub-commands may not have their own `children` set.                               | `new SlashCommand[0]` |
-| `options`         | `List<OptionData>`    | List of OptionData to use for the commands. For a normal command would this be `/command <optiondata>` and for subcommands `/command <subcommand> <optiondata>` | `new ArrayList<>()`   |
-| `subcommandGroup` | `SubcommandGroupData` | Subcommand/child group the command is associated with. This only works in a child/subcommand.                                                                   | `null`                |
+| Option                       | Type                  | Description                                                                                                                                                      | Default               |
+| ---------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| [`children`](#subcommands)   |  `SlashCommand[]`     | Array of SlashCommand instances count as children/subcommands of the main one. Sub-commands may not have their own `children` set.                               | `new SlashCommand[0]` |
+| [`options`](#custom-options) | `List<OptionData>`    | List of OptionData to use for the commands. For a normal command would this be `/command <optiondata>` and for subcommands `/command <subcommand> <optiondata>`  | `new ArrayList<>()`   |
+| `subcommandGroup`            | `SubcommandGroupData` | Subcommand/child group the command is associated with. This only works in a child/subcommand.                                                                    | `null`                |
 
 Keep in mind that the above list only contains the protected fields of the `SlashCommand` class. The class extends `Command`, meaning you can also set and use values from the `Command` class. There is no guarantee that the class will support all options.
 
