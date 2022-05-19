@@ -240,9 +240,13 @@ public class SayCommand extends SlashCommand {
 ```
 
 Sometimes you may want to simplify things, or have some default value used when the option couldn't be found.  
-For that does JDA-Chewtils offer the `OptionHelper` class. This class has many useful methods to get a specific option as a particular value (i.e. String) or get a default returned when it couldn't be found.
 
-Using the `OptionHelper` class would turn the above example into this:  
+For that exist two options, depending on what version of JDA you are using.
+
+#### Using JDA 4.x
+When using JDA v4 can you use the `OptionHelper` class provided by JDA-Chewtils to get an option as a particular value (i.e. a String) or return a default value if the option couldn't be found.
+
+**Example with `OptionHelper`:**  
 ```java
 public class SayCommand extends SlashCommand {
     
@@ -255,11 +259,7 @@ public class SayCommand extends SlashCommand {
     
     @Override
     public void execute(SlashCommandEvent event) {
-        // If you're using JDA-Chewtils 1.x
         String message = OptionHelper.optString(event, "text"); // Would return null if the option was not found.
-
-        // If you're using JDA-Chewtils 2.x
-        String message = event.optString("text"); // Would return null if the option was not found.
         
         // message may be null.
         if (message == null) {
@@ -273,8 +273,34 @@ public class SayCommand extends SlashCommand {
 }
 ```
 
-With the above setup would the bot now respond with whatever text you provided.  
-For example, would `/say I am a bot` result in the bot saying `I am a bot`
+#### JDA 5.x
+JDA v5 provides its own set of methods to get the value of an option as a particular type, or a default value if the option couldn't be found.
+
+```java
+public class SayCommand extends SlashCommand {
+    
+    public SayCommand() {
+        this.name = "say";
+        this.help = "Makes the bot say something";
+        
+        this.options = Collections.singeltonList(new OptionData(OptionType.STRING, "text", "The text to say.").setRequired(true))
+    }
+    
+    @Override
+    public void execute(SlashCommandEvent event) {
+        String message = event.optString("text"); // Would return null if the option was not found.
+        
+        // message may be null.
+        if (message == null) {
+            // Send a response only the command executor can see.
+            event.reply("Could not execute say command. Text option was null!").setEphemeral(true).queue();
+            return;
+        }
+        
+        event.reply(message).queue();
+    }
+}
+```
 
 ### Subcommands
 Sometimes you may want to have a sub-command. For example an `add` subcommand for your `/tag` command to add new tags.  
