@@ -336,8 +336,8 @@ public class TagCommand extends SlashCommand {
             
             // Creating options name and text for /tag add <name> <text>
             List<OptionData> options = new ArrayList<>();
-            options.add(new OptionData(DataType.STRING, "name", "The name of the new tag").setRequired(true));
-            options.add(new OptionData(DataType.STRING, "text", "The text of the new tag").setRequired(true));
+            options.add(new OptionData(OptionType.STRING, "name", "The name of the new tag").setRequired(true));
+            options.add(new OptionData(OptionType.STRING, "text", "The text of the new tag").setRequired(true));
             
             this.options = options;
         }
