@@ -67,6 +67,6 @@ dependencies {
 
 </details>
 
-If you already have a 1.x version, simply change `/releases` to `/snapshots` in the `<url>` and `1.x` to `2.0-SNAPSHOT`. Make sure to update JDA as well! **Currently, Chewtils requires at least `5.0.0-alpha.13`**.
+If you already have a 1.x version, simply change `/releases` to `/snapshots` in the `<url>` and `1.x` to `2.0-SNAPSHOT`. Make sure to update JDA as well! **Currently, Chewtils requires at least `5.0.0-alpha.15`**.
 
 **Keep in mind, there may be breaking changes! They are documented [[on the Breaking Changes page|Breaking-Changes-in-JDA-Chewtils-2.0]]**
