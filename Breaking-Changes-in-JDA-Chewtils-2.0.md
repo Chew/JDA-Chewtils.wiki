@@ -4,7 +4,12 @@ Because JDA-Chewtils 2.0 relies on JDA 5, some changes need to be made internall
 
 Some breaking changes occurred! Watch out!
 
+## Applies to everyone
+
 - `CooldownScope` is now its own class. It must be imported if it was used.
+
+## Only applies to JDA-Chewtils 1.0 users
+
 - `SlashCommandEvent` is replaced with an equivalent in package `com.jagrosh.jdautilities.command`. 
   
   To fix this, you can do a simple find and replace across the entire project:
