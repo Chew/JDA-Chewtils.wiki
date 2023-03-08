@@ -13,6 +13,7 @@ Please note that this Guide is a deeper breakdown of Slash commands. For a simpl
 - [Advanced](#advanced)
   - [Custom options](#custom-options)
   - [Subcommands](#subcommands)
+  - [Auto-Complete](#auto-complete)
 
 
 ## Getting Started
@@ -350,3 +351,19 @@ public class TagCommand extends SlashCommand {
 ```
 
 This simple setup would now result in `/tag add <name> <text>` being created.
+
+### Auto-Complete
+
+JDA-Chewtils has native support for auto completing when specified with `.setAutoComplete(true)` on the option. To do this, add this method to your command:
+
+```java
+@Override
+public void onAutoComplete(CommandAutoCompleteInteractionEvent event) {
+}
+```
+
+When auto-complete for the command is called, this function will be executed. From there, you can use the event as described by JDA.
+
+You can get the active option specifically with `event.getFocusedOption()`, and you can get the name and value from there.
+
+When you build your `Choice`s, reply it with `event.replyChoices(choices).queue();`
