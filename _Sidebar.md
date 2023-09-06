@@ -9,6 +9,7 @@
 
 ### About
 - [[Features]]
+- [[Pagination]]
 
 #### Interactions
 
