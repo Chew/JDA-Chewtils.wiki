@@ -55,7 +55,7 @@ EmbedPaginator.Builder paginatorBuilder = new EmbedPaginator.Builder()
 
 Now, you can add embeds with `paginatorBuilder.addItems()`. View the [EmbedPaginator javadocs](https://chew.pro/JDA-Chewtils/2.0-SNAPSHOT/com/jagrosh/jdautilities/menu/EmbedPaginator.Builder.html) to see all the methods.
 
-## Button Embed Paginator
+### Button Embed Paginator
 
 The ButtonEmbedPaginator is exactly like the normal EmbedPaginator; however, it uses Discord's native buttons instead of reactions, and is generally recommended because of this reason.
 
