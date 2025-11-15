@@ -11,7 +11,7 @@
 
 - [[SlashCommands in JDA-Chewtils]]
 - [[Context Menus in JDA-Chewtils]] (Chewtils 2.0+)
-- [User-Installed Apps](https://github.com/Chew/JDA-Chewtils/wiki/User-Installation-Contexts) (Chewtils 2.1-SNAPSHOT)
+- [User-Installed Apps](https://github.com/Chew/JDA-Chewtils/wiki/User-Installation-Contexts) (Chewtils 2.1+)
 
 ### Migration
 - [[Migrating from JDA-Utilities]]
